@@ -1,0 +1,16 @@
+*.exe
+*.o
+*.obj
+*.out
+*.log
+*.tmp
+*.class
+
+.vscode/
+.idea/
+
+build/
+bin/
+
+*.user
+*.suo

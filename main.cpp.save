@@ -1,0 +1,105 @@
+#include <iostream>
+using namespace std;
+
+class MaxHeap {
+private:
+    int *heapArray;
+    int capacity;
+    int size;
+
+    void heapifyDown(int index) {
+        int largest = index;
+        int left = 2 * index + 1;
+        int right = 2 * index + 2;
+
+        if (left < size && heapArray[left] > heapArray[largest])
+            largest = left;
+        if (right < size && heapArray[right] > heapArray[largest])
+            largest = right;
+        
+        if (largest != index) {
+            swap(heapArray[index], heapArray[largest]);
+            heapifyDown(largest);
+        }
+    }
+
+    void heapifyUp(int index) {
+        int parent = (index - 1) / 2;
+        while (index > 0 && heapArray[index] > heapArray[parent]) {
+            swap(heapArray[index], heapArray[parent]);
+            index = parent;
+            parent = (index - 1) / 2;
+        }
+    }
+
+public:
+    MaxHeap(int cap) {
+        capacity = cap;
+        size = 0;
+        heapArray = new int[capacity];
+    }
+
+    void insert(int score) {
+        if (size == capacity) {
+            cout << "Heap is full. Cannot insert more scores.\n";
+            return;
+        }
+        heapArray[size] = score;
+        heapifyUp(size);
+        size++;
+    }
+
+    int getTop() {
+        if (size == 0) {
+            cout << "Leaderboard is empty!\n";
+            return -1;
+        }
+        return heapArray[0];
+    }
+
+    void removeTop() {
+        if (size == 0) {
+            cout << "Leaderboard is empty. No player to remove.\n";
+            return;
+        }
+        heapArray[0] = heapArray[size - 1];
+        size--;
+        heapifyDown(0);
+    }
+
+    void displayLeaderboard() {
+        if (size == 0) {
+            cout << "Leaderboard is empty.\n";
+            return;
+        }
+        cout << "Leaderboard (Top Scores): ";
+        for (int i = 0; i < size; i++) {
+            cout << heapArray[i] << " ";
+        }
+        cout << endl;
+    }
+
+    ~MaxHeap() {
+        delete[] heapArray;
+    }
+};
+
+int main() {
+    MaxHeap leaderboard(10);
+
+    leaderboard.insert(50);
+    leaderboard.insert(100);
+    leaderboard.insert(75);
+    leaderboard.insert(90);
+    leaderboard.insert(120);
+
+    cout << "Top Player Score: " << leaderboard.getTop() << endl;
+
+    leaderboard.displayLeaderboard();
+
+    leaderboard.removeTop();
+    cout << "After removing top player:\n";
+    leaderboard.displayLeaderboard();
+
+    return 0;
+}
